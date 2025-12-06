@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>水無月のにこにこ学習アプリ紹介</title>
+<style>
+  body { 
+    font-family: "Hiragino Kaku Gothic Pro", "Meiryo", sans-serif; 
+    background: #fff8f8; 
+    margin:0; padding:0;
+    overflow-x:hidden;
+  }
+  header { 
+    background: #ffb6c1; 
+    padding: 40px 20px; 
+    text-align: center; 
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+  header h1 { 
+    margin:0; font-size: 2.5rem;
+    animation: float 3s ease-in-out infinite alternate;
+  }
+  header p { 
+    margin-top:10px;
+    animation: float 4s ease-in-out infinite alternate;
+  }
+  @keyframes float {
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-10px);}
+  }
+
+  section { 
+    padding: 40px 20px; 
+    max-width: 900px; 
+    margin: 40px auto; 
+    position: relative;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    opacity:0;
+    transform: translateY(50px) scale(0.95);
+    transition: all 0.8s ease-out;
+  }
+  section.visible {
+    opacity:1;
+    transform: translateY(0) scale(1);
+  }
+
+  h2 { color: #ff69b4; margin-top:0; }
+  h3 { color: #ff8c00; }
+  ul { list-style-type: disc; padding-left: 20px; }
+  pre { background:#f0f0f0; padding:10px; border-radius:10px; overflow-x:auto; }
+  details { margin-bottom:10px; }
+  .install-btn { 
+    display:inline-block; margin-top:10px; padding:12px 24px; 
+    background:#ff69b4; color:white; text-decoration:none; 
+    border-radius:12px; font-weight:bold; 
+    transition: transform 0.3s, background 0.2s;
+  }
+  .install-btn:hover { 
+    background:#ff1493; 
+    animation: shake 0.5s;
+  }
+  @keyframes shake {
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-5px);}
+  }
+  img { 
+    max-width:100%; border-radius: 20px; margin-bottom:10px; 
+    opacity:0; transform: translateY(20px); transition: all 0.8s ease-out;
+  }
+  img.visible { 
+    opacity:1; transform: translateY(0);
+  }
+
+  /* 背景パーティクル */
+  .particles {
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    z-index:0;
+  }
+  .particle {
+    position:absolute;
+    width:10px; height:10px;
+    border-radius:50%;
+    opacity:0.6;
+    animation: floatParticle linear infinite;
+  }
+  @keyframes floatParticle {
+    0%{transform:translateY(100vh);}
+    100%{transform:translateY(-10vh);}
+  }
+</style>
+</head>
+<body>
+
+<div class="particles">
+  <div class="particle" style="left:10%; background:hsl(340,80%,70%); animation-duration:12s;"></div>
+  <div class="particle" style="left:30%; background:hsl(50,80%,70%); animation-duration:15s;"></div>
+  <div class="particle" style="left:50%; background:hsl(200,80%,70%); animation-duration:18s;"></div>
+  <div class="particle" style="left:70%; background:hsl(320,80%,70%); animation-duration:14s;"></div>
+  <div class="particle" style="left:90%; background:hsl(100,80%,70%); animation-duration:16s;"></div>
+</div>
+
+<header>
+  <h1>水無月のにこにこ学習アプリ紹介</h1>
+  <p>にこにこ九九ゲーム & 漢字読みクイズ</p>
+</header>
+
+<!-- にこにこ九九ゲーム -->
+<section id="kuku">
+  <h2>にこにこ九九ゲーム（Flutter）</h2>
+  <p>Flutterで作られた九九学習ゲームです。タイムアタックや学習モードに対応し、コンボやスコア表示、正解・不正解の演出まで備えています。</p>
+  <img src="assets/screenshots/kuku_game1.png" alt="にこにこ九九ゲームスクリーンショット">
+  <ul>
+    <li>タイムアタックモード・学習モード対応</li>
+    <li>段選択機能（全段も可能）</li>
+    <li>正解／不正解エフェクト（星アニメーション）</li>
+    <li>サウンド再生対応（正解・不正解）</li>
+    <li>ベストスコア保存機能（SharedPreferences）</li>
+  </ul>
+  <a class="install-btn" href="https://play.google.com/store/apps/details?id=com.junsa.kukuapp8" target="_blank">アプリをインストール</a>
+</section>
+
+<!-- 漢字読みクイズ -->
+<section id="kanji">
+  <h2>漢字読みクイズ（Flutter）</h2>
+  <p>1～6年生の漢字読みクイズアプリです。音読み・訓読みを聞くことができ、正解・不正解の確認も可能です。学習を楽しくサポートします。</p>
+  <img src="assets/screenshots/kanji_game1.png" alt="漢字読みクイズスクリーンショット">
+  <ul>
+    <li>1～6年生の漢字対応</li>
+    <li>音読み・訓読みの切替</li>
+    <li>読み上げ対応（FlutterTTS）</li>
+    <li>正解表示・次の漢字への切替</li>
+    <li>シンプルで使いやすいUI</li>
+  </ul>
+  <a class="install-btn" href="https://play.google.com/store/apps/details?id=com.junsa.kanjiniko_new" target="_blank">アプリをインストール</a>
+</section>
+
+<script>
+  // スクロールでセクションと画像をふわっと表示
+  const sections = document.querySelectorAll("section");
+  function revealOnScroll() {
+    const triggerBottom = window.innerHeight * 0.85;
+    sections.forEach(sec => {
+      const boxTop = sec.getBoundingClientRect().top;
+      if(boxTop < triggerBottom){
+        sec.classList.add("visible");
+        const h2 = sec.querySelector("h2");
+        const img = sec.querySelector("img");
+        if(h2) h2.classList.add("visible");
+        if(img) img.classList.add("visible");
+      }
+    });
+  }
+  window.addEventListener("scroll", revealOnScroll);
+  revealOnScroll();
+
+  // パーティクルランダム化
+  const particles = document.querySelectorAll('.particle');
+  particles.forEach(p => {
+    p.style.width = `${Math.random()*12+4}px`;
+    p.style.height = p.style.width;
+    p.style.top = `${Math.random()*100}vh`;
+  });
+</script>
+
+</body>
+</html>
